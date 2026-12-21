@@ -1,0 +1,17 @@
+<?php
+
+use App\Http\Controllers\FaceController;
+use Illuminate\Support\Facades\Route;
+
+// Letakkan DI DALAM grup middleware role:karyawan di routes/web.php.
+Route::get('/face/scan/{mode}', [FaceController::class, 'scan'])
+    ->whereIn('mode', ['check-in', 'check-out'])
+    ->name('face.scan');
+
+Route::post('/face/{mode}/evaluate', [FaceController::class, 'evaluate'])
+    ->whereIn('mode', ['check-in', 'check-out'])
+    ->name('face.evaluate');
+
+Route::post('/face/liveness/{mode}/challenge', [FaceController::class, 'createLivenessChallenge'])
+    ->whereIn('mode', ['check-in', 'check-out'])
+    ->name('face.liveness.challenge');

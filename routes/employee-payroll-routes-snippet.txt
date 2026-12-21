@@ -1,0 +1,11 @@
+Tambahkan route preview di dalam group role:karyawan, pada group prefix my-payroll yang sudah ada:
+
+Route::get('/{item}/preview', 'preview')->name('preview');
+
+Pastikan urutannya:
+Route::get('/', 'index')->name('index');
+Route::get('/{item}/slip', 'slip')->name('slip');
+Route::get('/{item}/preview', 'preview')->name('preview');
+Route::get('/{item}/download', 'download')->name('download');
+
+Jangan menambahkan group prefix baru jika group my-payroll sudah tersedia.

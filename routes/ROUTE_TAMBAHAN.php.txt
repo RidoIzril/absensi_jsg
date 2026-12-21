@@ -1,0 +1,12 @@
+// Pastikan FaceController sudah di-import di bagian atas routes/web.php:
+// use App\\Http\\Controllers\\FaceController;
+//
+// Tambahkan DI DALAM Route::middleware('role:karyawan')->group(function () { ... })
+// sejajar dengan route face/scan dan face/liveness yang sudah ada.
+
+Route::post('/face/{mode}/evaluate', [FaceController::class, 'evaluate'])
+    ->whereIn('mode', ['check-in', 'check-out'])
+    ->name('face.evaluate');
+
+// JANGAN tambahkan ulang route challenge jika route ini sudah ada:
+// POST /face/liveness/{mode}/challenge -> FaceController::createLivenessChallenge

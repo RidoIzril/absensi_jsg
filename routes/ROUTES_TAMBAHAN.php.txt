@@ -1,0 +1,14 @@
+// Tambahkan import berikut di bagian atas routes/web.php:
+use App\Http\Controllers\EmployeeWeeklyShiftController;
+use App\Http\Controllers\PayrollController;
+
+// Letakkan di dalam Route::middleware('role:hrd')->group(function () { ... })
+Route::get('/employees/{employee}/weekly-shifts', [EmployeeWeeklyShiftController::class, 'edit'])
+    ->name('employees.weekly-shifts.edit');
+Route::put('/employees/{employee}/weekly-shifts', [EmployeeWeeklyShiftController::class, 'update'])
+    ->name('employees.weekly-shifts.update');
+
+Route::get('/payroll', [PayrollController::class, 'index'])->name('payroll.index');
+Route::post('/payroll/generate', [PayrollController::class, 'generate'])->name('payroll.generate');
+Route::get('/payroll/{payroll}', [PayrollController::class, 'show'])->name('payroll.show');
+Route::post('/payroll/{payroll}/finalize', [PayrollController::class, 'finalize'])->name('payroll.finalize');
